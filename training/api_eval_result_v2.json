@@ -1,0 +1,176 @@
+{
+  "metrics": {
+    "accuracy": 0.75,
+    "precision": 1.0,
+    "recall": 0.16666666666666666,
+    "f1": 0.2857142857142857,
+    "tp": 1,
+    "fp": 0,
+    "fn": 5,
+    "tn": 14,
+    "total": 20
+  },
+  "results": [
+    {
+      "filename": "7047.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": false,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": false,\n  \"category\": \"无\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"前后时相图像中未见新增永久性建筑物、硬化地面或施工设备\",\n    \"植被覆盖状态变化符合季节性特征，无明显非粮化种植迹象\",\n    \"无大规模动土、填埋或堆土痕迹，地表形态稳定\"\n  ],\n  \"reasoning\": \"对比前后两张航拍图，第一张为冬季或早春枯黄植被覆盖状态，第二张显示部分区域出现绿色植被萌发，符合正常春季植物生长规律。未发现新增建筑、硬化地面、施工便道或大规模土地平整等建设行为。植被颜色变化属于季节性自然演替，且无经济林木、苗圃等非粮化种植特征。因此判断为正常农事周期变化，不构成非农化、非粮化或动土违规行为。\"\n}\n```",
+      "elapsed": 5.323346138000488
+    },
+    {
+      "filename": "2692.jpg",
+      "label": 1,
+      "pred_label": 1,
+      "pred_valid": true,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": true,\n  \"category\": \"非农化\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"新增红色施工机械（疑似塔吊或挖掘机）\",\n    \"绿色区域出现明显施工痕迹及临时设施\",\n    \"地面铺设大面积绿色防尘网，伴随施工设备和材料堆放\"\n  ],\n  \"reasoning\": \"对比前后两幅航拍图，原为裸露土地与部分绿化区域的地块，在后一时期出现了明显的施工迹象：包括新增红色大型施工机械、绿色防尘网覆盖区域扩大、临时工棚或材料堆放点出现。这些特征符合‘非农化’中‘建设行为’的判定标准，且不属于正常农事活动或季节性变化。防尘网覆盖通常用于建筑工地，结合施工设备的存在，表明正在进行非农业用途的建设活动，构成违规动土与非农化行为。\"\n}\n```",
+      "elapsed": 6.351981163024902
+    },
+    {
+      "filename": "6104.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": false,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": false,\n  \"category\": \"无\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"前后时相图像中耕地整体布局未发生改变，田块划分保持一致\",\n    \"植被颜色由浅变深，符合春季作物生长规律，属正常农事变化\",\n    \"无新增硬化地面、建筑物、施工设备或永久性设施\",\n    \"农田内可见的简易设施（如田埂、灌溉沟渠）为常规农业基础设施\"\n  ],\n  \"reasoning\": \"对比前后两张航拍图，耕地范围内未发现新增永久性建筑、硬化地面或施工迹象。植被颜色加深是由于作物从出苗到生长期的自然生长过程，属于正常的农作物生长变化，符合季节性农事活动特征。田间存在少量田埂和灌溉设施，均为农业用途且非永久性建设。因此，该区域未发生非农化、非粮化或建设动土行为，无需上报。\"\n}\n```",
+      "elapsed": 6.247188091278076
+    },
+    {
+      "filename": "7692.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": false,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": false,\n  \"category\": \"无\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"前后时相图像中耕地区域植被颜色变化符合春季生长规律，由浅绿转为深绿，属正常农作物生长过程\",\n    \"未发现新增永久性建筑物、硬化地面或施工设备等非农化迹象\",\n    \"水体边缘及林带无明显填埋、堆土或开挖痕迹，无建设性动土行为\",\n    \"树木枝叶从光秃到发芽变绿，为季节性自然变化，不构成非粮化\"\n  ],\n  \"reasoning\": \"对比前后两张航拍图，可见农田整体保持耕作状态，作物呈现正常生长周期内的颜色加深现象，符合春季作物返青特征。林带区域为自然乔木，未见改种经济林或苗圃的迹象。水体周边无新增硬化、围挡或施工活动。所有变化均属于季节性植被生长与光照条件差异所致，未出现非农化、非粮化或建设动土行为，符合排除规则第1、2、3条，故判定为无违规变化。\"\n}\n```",
+      "elapsed": 9.425162315368652
+    },
+    {
+      "filename": "5832.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": false,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": false,\n  \"category\": \"无\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"前后时相图像中未发现新增永久性建筑物、硬化地面或施工设备\",\n    \"植被颜色变化符合季节性特征，树木由冬季落叶状态转为春季萌芽，属正常生长过程\",\n    \"无明显大规模动土、填埋或堆土迹象，地表形态未发生建设性改变\"\n  ],\n  \"reasoning\": \"对比前后两张航拍图，可见该区域从冬季裸露林地过渡到春季新叶萌发，植被覆盖度增加，属于典型的季节性自然变化。左侧建筑为原有结构，未见新增构筑物。地表无硬化、无施工痕迹，也无改种经济林木或苗圃的迹象。整体变化符合正常农事周期与植物生长规律，未出现非农化、非粮化或建设动土行为，因此判定为无违规变化。\"\n}\n```",
+      "elapsed": 6.30509614944458
+    },
+    {
+      "filename": "2974.jpg",
+      "label": 1,
+      "pred_label": 0,
+      "pred_valid": false,
+      "raw_output": "```json\n{\n  \"is_valid_clue\": false,\n  \"category\": \"无\",\n  \"confidence\": \"高\",\n  \"evidence\": [\n    \"前后时相图像中未见新增永久性建筑物、硬化地面或施工设备\",\n    \"植被颜色变化符合季节性生长规律，由冬季枯黄转为春季返青\",\n    \"无大规模动土、填埋或堆土迹象，地表形态稳定\"\n  ],\n  \"reasoning\": \"对比前后两张航拍图，该区域从冬季裸露状态转变为春季植被返青，呈现典型的季节性农事周期变化。植被覆盖度增加、颜色变绿属于正常农作物生长过程，符合‘正常的农作物生长’和‘季节性复耕’排除规则。未发现任何永久性建筑、硬化地面、施工便道或非农种植行为，因此不构成非农化、非粮化或建设动土违规行为。\"\n}\n```",
+      "elapsed": 8.260266304016113
+    },
+    {
+      "filename": "7946.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 120.39013028144836
+    },
+    {
+      "filename": "6666.jpg",
+      "label": 1,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.023745059967041016
+    },
+    {
+      "filename": "3998.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.01621699333190918
+    },
+    {
+      "filename": "7442.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.014663219451904297
+    },
+    {
+      "filename": "2327.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.01075887680053711
+    },
+    {
+      "filename": "2468.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.00956106185913086
+    },
+    {
+      "filename": "6533.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.009311914443969727
+    },
+    {
+      "filename": "7509.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.009047746658325195
+    },
+    {
+      "filename": "3321.jpg",
+      "label": 1,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.008226156234741211
+    },
+    {
+      "filename": "7272.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.008975744247436523
+    },
+    {
+      "filename": "3524.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.0076389312744140625
+    },
+    {
+      "filename": "6765.jpg",
+      "label": 1,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.00790095329284668
+    },
+    {
+      "filename": "6645.jpg",
+      "label": 0,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.007878303527832031
+    },
+    {
+      "filename": "6841.jpg",
+      "label": 1,
+      "pred_label": 0,
+      "pred_valid": null,
+      "raw_output": "",
+      "elapsed": 0.008013010025024414
+    }
+  ],
+  "model": "qwen-vl-max"
+}

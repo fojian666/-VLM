@@ -11,3 +11,22 @@ data/
 *.log
 .trae/
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Backend uploads & models
+backend/uploads/
+backend/models/
+
+# Training data & outputs
+training/farmland-lora-output/
+training/models/
+
+# Large image datasets
+T1_30/
+T2_30/
+竹镇切片线索判读真伪*/
+
+

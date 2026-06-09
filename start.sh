@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+export HF_ENDPOINT=https://hf-mirror.com
+
 PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 VENV_PYTHON="$PROJECT_ROOT/.venv/bin/python"
 
@@ -12,6 +14,10 @@ if [ ! -f "$VENV_PYTHON" ]; then
     echo "请先创建虚拟环境并安装依赖"
     exit 1
 fi
+
+# 显示当前使用的 Python 环境
+echo "🐍 Python 环境: $VENV_PYTHON"
+"$VENV_PYTHON" -c "import sys; print('   版本:', sys.version); print('   路径:', sys.executable)"
 
 # 检查前端依赖
 if [ ! -d "$PROJECT_ROOT/frontend/node_modules" ]; then

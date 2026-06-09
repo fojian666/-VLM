@@ -51,3 +51,25 @@ export interface PairSimilarityResponse {
   t1_id: string;
   t2_id: string;
 }
+
+export interface ClassificationResult {
+  is_valid_clue?: boolean;
+  category?: string;
+  confidence?: string;
+  evidence?: string[];
+  reasoning?: string;
+  raw_text?: string;
+  parse_error?: boolean;
+}
+
+export interface ModelResult {
+  classification: ClassificationResult;
+  raw_output: string;
+}
+
+export interface ClassifyResponse {
+  before_filename: string;
+  after_filename: string;
+  local: ModelResult;
+  api: ModelResult;
+}

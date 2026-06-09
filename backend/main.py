@@ -28,6 +28,7 @@ from src.storage.object_store import ObjectStore
 from src.vector_store.indexer import VectorIndexer
 from src.vector_store.local_client import LocalVectorClient
 from src.vector_store.qdrant_client import build_qdrant_client
+from src.classification.service import classify_image_pair, classify_pair_api
 
 _DEFAULT_FILE = File(...)
 _DEFAULT_PATHS = Form(...)
@@ -481,6 +482,78 @@ async def api_pair_similarity(pair_id: str) -> JSONResponse:
                 "t1_id": str(t1_img.id),
                 "t2_id": str(t2_img.id),
             }
+        )
+
+
+@app.post("/api/v1/classify")
+async def api_classify(
+    before_image: UploadFile = File(...),
+    after_image: UploadFile = File(...),
+) -> JSONResponse:
+    """Upload two images (before + after) and classify farmland change."""
+    allowed_types = {
+        "image/png", "image/jpeg", "image/jpg", "image/webp",
+        "image/tiff", "image/gif",
+    }
+
+    # Validate both files
+    for img in (before_image, after_image):
+        content_type = img.content_type or ""
+        if content_type not in allowed_types:
+            return JSONResponse(
+                content={"error": f"Unsupported file type: {content_type}"},
+                status_code=415,
+            )
+
+    # Read and validate size
+    before_content = await before_image.read()
+    after_content = await after_image.read()
+    for content, name in ((before_content, before_image.filename), (after_content, after_image.filename)):
+        if len(content) > 10 * 1024 * 1024:
+            return JSONResponse(
+                content={"error": f"File too large: {name}. Max size: 10MB"},
+                status_code=413,
+            )
+
+    # Save to uploads directory
+    dest_dir = PROJECT_ROOT / "data" / "uploads"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+
+    safe_before = Path(before_image.filename or "before.jpg").name
+    safe_after = Path(after_image.filename or "after.jpg").name
+    before_path = dest_dir / f"cls_before_{safe_before}"
+    after_path = dest_dir / f"cls_after_{safe_after}"
+
+    with open(before_path, "wb") as f:
+        f.write(before_content)
+    with open(after_path, "wb") as f:
+        f.write(after_content)
+
+    try:
+        local_future = asyncio.to_thread(classify_image_pair, str(before_path), str(after_path))
+        api_future = asyncio.to_thread(classify_pair_api, str(before_path), str(after_path))
+        local_result, api_result = await asyncio.gather(local_future, api_future)
+
+        return JSONResponse(
+            content={
+                "before_filename": before_image.filename,
+                "after_filename": after_image.filename,
+                "local": {
+                    "classification": local_result["result"],
+                    "raw_output": local_result["raw_output"],
+                },
+                "api": {
+                    "classification": api_result["result"],
+                    "raw_output": api_result["raw_output"],
+                },
+            }
+        )
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).exception("Classification failed: %s", exc)
+        return JSONResponse(
+            content={"error": "Classification failed", "detail": str(exc)},
+            status_code=500,
         )
 
 

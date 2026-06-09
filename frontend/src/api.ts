@@ -1,4 +1,4 @@
-import type { ImagesResponse, SearchResponse, PairsResponse, PairSimilarityResponse } from "./types";
+import type { ImagesResponse, SearchResponse, PairsResponse, PairSimilarityResponse, ClassifyResponse } from "./types";
 
 const API_BASE = "/api/v1";
 const REQUEST_TIMEOUT_MS = 10000;
@@ -14,9 +14,10 @@ export class ApiError extends Error {
   }
 }
 
-async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {
+async function fetchJson<T>(url: string, options?: RequestInit & { timeoutMs?: number }): Promise<T> {
+  const timeoutMs = options?.timeoutMs ?? REQUEST_TIMEOUT_MS;
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const res = await fetch(url, { ...options, signal: controller.signal });
@@ -93,4 +94,19 @@ export async function fetchPairs(): Promise<PairsResponse> {
 
 export async function fetchPairSimilarity(pairId: string): Promise<PairSimilarityResponse> {
   return fetchJson<PairSimilarityResponse>(`${API_BASE}/pairs/${encodeURIComponent(pairId)}/similarity`);
+}
+
+export async function classifyImagePair(
+  beforeImage: File,
+  afterImage: File
+): Promise<ClassifyResponse> {
+  const form = new FormData();
+  form.append("before_image", beforeImage);
+  form.append("after_image", afterImage);
+  // 模型加载+推理可能需要几分钟，单独设置 5 分钟超时
+  return fetchJson<ClassifyResponse>(`${API_BASE}/classify`, {
+    method: "POST",
+    body: form,
+    timeoutMs: 300000,
+  });
 }

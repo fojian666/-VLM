@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import VectorsPage from "./pages/VectorsPage";
 import SearchPage from "./pages/SearchPage";
 import ComparePage from "./pages/ComparePage";
+import ClassifyPage from "./pages/ClassifyPage";
 import PageTransition from "./components/PageTransition";
 
 function AnimatedRoutes() {
@@ -15,6 +16,7 @@ function AnimatedRoutes() {
           <Route path="/vectors" element={<VectorsPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/compare" element={<ComparePage />} />
+          <Route path="/classify" element={<ClassifyPage />} />
         </Route>
       </Routes>
     </PageTransition>
